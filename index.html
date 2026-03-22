@@ -336,6 +336,38 @@
       }
     };
 
+    const bgSettings = {
+      toggleGreenScreen: () => {
+        document.getElementById('canvas-container').style.backgroundImage = 'none';
+        if (scene.background && scene.background.isColor && scene.background.getHex() === 0x00ff00) {
+          scene.background = new THREE.Color(0x222222); // リセット
+        } else {
+          scene.background = new THREE.Color(0x00ff00); // 完璧なグリーンバック
+        }
+      },
+      loadBackgroundImage: () => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          // Three.js の scene 側を透明にして、背景の HTML div に画像を敷くことでアスペクト比を維持して綺麗に表示する
+          scene.background = null;
+          const container = document.getElementById('canvas-container');
+          container.style.backgroundImage = `url(${url})`;
+          container.style.backgroundSize = 'cover';
+          container.style.backgroundPosition = 'center';
+        };
+        input.click();
+      },
+      resetBackground: () => {
+        document.getElementById('canvas-container').style.backgroundImage = 'none';
+        scene.background = new THREE.Color(0x222222);
+      }
+    };
+
     function buildGUI() {
       if (gui) gui.destroy();
       gui = new GUI({ title: 'ポーズエディタ' });
@@ -346,6 +378,12 @@
       gui.add(settings, 'lang', { '日本語': 'ja', 'English': 'en' }).name('Language').onChange(() => {
         buildGUI();
       });
+
+      // 背景操作ボタン
+      const bgFolder = gui.addFolder(settings.lang === 'ja' ? '背景・撮影 (Background)' : 'Background');
+      bgFolder.add(bgSettings, 'toggleGreenScreen').name(settings.lang === 'ja' ? '🟩 グリーンバック切替' : 'Toggle Green Screen');
+      bgFolder.add(bgSettings, 'loadBackgroundImage').name(settings.lang === 'ja' ? '🖼 画像ファイル読込' : 'Load BG Image');
+      bgFolder.add(bgSettings, 'resetBackground').name(settings.lang === 'ja' ? '🔄 背景リセット' : 'Reset Background');
 
       // 全身ポーズボタン
       const actionFolder = gui.addFolder(settings.lang === 'ja' ? '基本ポーズ (ワンクリック)' : 'Base Poses');

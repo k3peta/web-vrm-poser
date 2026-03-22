@@ -1,5 +1,8 @@
 # Web VRM Poser
 
+[English Version (README_EN.md)](README_EN.md)
+
+
 VRM (.vrm) ファイルと、VRoid Studio等から書き出したポーズデータ (.vroidpose) をブラウザ上にドラッグ＆ドロップし、直感的にポーズを作成・微調整できる**完全ローカル・サーバーレス開発者向けツール**です。
 
 作成したポーズは、**プログラム用コード（Three.js 向け Euler XYZ）** としてクリップボードにコピーできるだけでなく、**再び `.vroidpose` ファイルとしてダウンロード** することも可能です。
